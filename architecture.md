@@ -6,10 +6,16 @@ PocketPatch is a browser-based, VS Code-inspired workspace for persistent projec
 ## Implementation
 - React + TypeScript + Vite provide the browser shell.
 - `src/App.tsx` owns the first vertical slice and keeps product state explicit.
+- `src/lib/provider.ts` defines the transport-neutral model contract and the first llama.cpp HTTP adapter.
 - `localStorage` persists the workspace files, open tabs, active file, and panel state.
 - The editor is a textarea-backed code surface for this milestone; it is intentionally replaceable with Monaco Editor later.
 - The future provider boundary is represented by the UI's `llama.cpp bridge` status and can later map to a local OpenAI-compatible endpoint or Android bridge.
 - `public/manus-routes.json` declares the stable `/` route.
+- `docs/llama-cpp-integration.md` records the staged browser-to-Android integration plan.
+
+## Model integration direction
+
+The browser milestone uses a typed `ModelProvider` boundary. The first real adapter targets llama.cpp's OpenAI-compatible `/v1/models` and `/v1/chat/completions` endpoints with streaming support. Agent orchestration, permissions, diffs, approvals, and workspace mutation remain application responsibilities; the provider only transports messages and tokens. The later Android app should implement the same conceptual contract over the official llama.cpp Android binding rather than coupling the browser UI directly to JNI.
 
 ## Design direction: Carbon command center
 

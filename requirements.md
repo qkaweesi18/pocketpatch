@@ -24,3 +24,10 @@ Workspace files, open tabs, the active file, and relevant UI state should surviv
 - Use the approved Carbon command center direction: dark, dense, amber accents, monospace developer typography.
 - Prefer inspectable UI state over hidden automation.
 - Keep implementation modular enough to replace the textarea editor with Monaco Editor later.
+
+## Export and model roadmap
+
+- The repository must include a complete local setup README with Node.js, pnpm, development, build, and export instructions.
+- The provider boundary must support a future llama.cpp HTTP adapter without making the interface unusable when the server is offline.
+- Streaming model output should be visible as incremental tokens, while file mutations remain proposals until the user approves them.
+- The later Android implementation should use the same provider concepts over llama.cpp's Android binding, with model lifecycle and device constraints handled natively.
